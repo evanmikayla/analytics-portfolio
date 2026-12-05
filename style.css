@@ -107,6 +107,9 @@ h3 { font-size: 1.02rem; font-weight: 600; margin: 0; color: var(--text); }
 .data th { font-weight: 600; color: var(--text); }
 .data .num { text-align: right; padding-right: 0; }
 .row strong { color: var(--text); font-weight: 600; }
+code { font: .86em ui-monospace, "SFMono-Regular", Consolas, monospace; background: color-mix(in srgb, var(--line) 55%, transparent); padding: 1px 5px; border-radius: 4px; }
+pre.code { margin: 0; padding: 16px 18px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; line-height: 1.55; }
+pre.code code { background: none; padding: 0; font-size: .84rem; color: var(--text-2); }
 
 footer { padding-top: 28px; color: var(--muted); font-size: .85rem; }
 
