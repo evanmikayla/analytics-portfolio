@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Evan Pearlman</title>
+  <title>Evan Pearlman | Data Analytics</title>
   <meta name="description" content="Evan Pearlman: statistics graduate and aspiring data analyst.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="page">
     <header class="top">
+      <a class="mark" href="index.html">Evan Pearlman</a>
       <nav aria-label="Primary">
         <a href="index.html" aria-current="page">Home</a>
         <a href="projects.html">Projects</a>
@@ -23,89 +24,124 @@
     </header>
 
     <main>
-      <section class="intro">
+      <section class="hero">
+        <p class="eyebrow">Aspiring Data Analyst</p>
         <h1>Evan Pearlman</h1>
-        <p>I recently graduated from the University of Iowa with a B.S. in Statistics, and I currently work in underwriting operations at Old Republic BITCO Insurance. Through internships at State Farm and Farmers Insurance, I've worked with large datasets in SQL, Python, Excel and Power BI, finding patterns, fixing data issues, and presenting what I found.</p>
-        <p>My goal is to build a career in data analytics, where I can use statistics and clear communication to help teams make better decisions.</p>
-        <p class="links">
-          <a href="https://www.linkedin.com/in/evan-pearlman" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
-          <a href="https://github.com/evanmikayla" target="_blank" rel="noopener noreferrer">GitHub</a> ·
-          <a class="email-link" href="#contact">Email</a><span id="resume-link" hidden> ·
-          <a href="resume.pdf">Resume (PDF)</a></span>
-        </p>
+        <p class="lead">I recently graduated from the University of Iowa with a B.S. in Statistics, and I currently work in underwriting operations at Old Republic BITCO Insurance. Through internships at State Farm and Farmers Insurance, I've worked with large datasets in SQL, Python, Excel and Power BI, finding patterns, fixing data issues, and presenting what I found.</p>
+        <p class="lead">My goal is to build a career in data analytics, where I can use statistics and clear communication to help teams make better decisions.</p>
+        <ul class="contact-row">
+          <li><a href="mailto:evan.mikayla@gmail.com">evan.mikayla@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/evan-pearlman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li id="resume-link" hidden><a href="resume.pdf">Resume (PDF)</a></li>
+        </ul>
       </section>
 
-      <section>
+      <section class="highlights" aria-label="Highlights">
+        <div><span class="figure">800K+</span><span class="caption">records analyzed at State Farm</span></div>
+        <div><span class="figure">1,500+</span><span class="caption">records validated in a system migration</span></div>
+        <div><span class="figure">50–90%</span><span class="caption">less processing time from an Excel tool I built</span></div>
+      </section>
+
+      <section class="row">
         <h2>Experience</h2>
+        <div>
+          <article class="entry">
+            <div class="entry-head">
+              <h3>Underwriting Operations Associate</h3>
+              <span class="date">Aug 2026 – Present</span>
+            </div>
+            <p class="org">Old Republic BITCO Insurance Companies · Davenport, IA</p>
+            <ul>
+              <li>Review policy, premium and transaction records on 40+ commercial accounts a day and flag anything that doesn't add up.</li>
+              <li>Built an Excel tool that automates workload tracking, cutting repetitive processing time by 50–90%.</li>
+              <li>Document resolutions and escalate exceptions, keeping records accurate and audit-ready.</li>
+            </ul>
+          </article>
 
-        <div class="job">
-          <h3>Old Republic BITCO Insurance Companies</h3>
-          <p class="detail">Underwriting Operations Associate · Davenport, IA · Aug 2026 – present</p>
-          <ul>
-            <li>Review policy, premium and transaction records on 40+ commercial accounts a day and flag anything that doesn't add up.</li>
-            <li>Built an Excel tool that automates workload tracking, cutting repetitive processing time by 50–90%.</li>
-            <li>Wrote troubleshooting guides my department uses for desktop login issues.</li>
-          </ul>
-        </div>
+          <article class="entry">
+            <div class="entry-head">
+              <h3>Data Management Intern</h3>
+              <span class="date">Jan – Jun 2026</span>
+            </div>
+            <p class="org">Farmers Insurance – Ruhlow Agency · Iowa City, IA</p>
+            <ul>
+              <li>Validated 1,500+ customer, policy and financial records during a system migration, resolving 50+ discrepancies a week.</li>
+              <li>Built an automated outreach system and found where manual data entry was slowing things down.</li>
+            </ul>
+          </article>
 
-        <div class="job">
-          <h3>Farmers Insurance – Ruhlow Agency</h3>
-          <p class="detail">Data Management Intern · Iowa City, IA · Jan – Jun 2026</p>
-          <ul>
-            <li>Validated 1,500+ customer, policy and financial records during a system migration, resolving 50+ discrepancies a week.</li>
-            <li>Built an automated outreach system and found where manual data entry was slowing things down.</li>
-          </ul>
-        </div>
+          <article class="entry">
+            <div class="entry-head">
+              <h3>Underwriting &amp; Enterprise Operations Intern</h3>
+              <span class="date">May – Aug 2025</span>
+            </div>
+            <p class="org">State Farm · Tempe, AZ</p>
+            <ul>
+              <li>Analyzed 800,000+ contact-center records in Excel and Power BI to find demand patterns and inefficiencies.</li>
+              <li>Caught and corrected a significant source-data error before it reached the final recommendations.</li>
+              <li>Presented my findings to 40+ senior leaders.</li>
+            </ul>
+          </article>
 
-        <div class="job">
-          <h3>State Farm</h3>
-          <p class="detail">Underwriting &amp; Enterprise Operations Intern · Tempe, AZ · May – Aug 2025</p>
-          <ul>
-            <li>Analyzed 800,000+ contact-center records in Excel and Power BI to find demand patterns and inefficiencies.</li>
-            <li>Caught and corrected a significant source-data error before it reached the final recommendations.</li>
-            <li>Presented my findings to 40+ senior leaders.</li>
-          </ul>
-        </div>
-
-        <div class="job">
-          <h3>University of Iowa – Billing Office</h3>
-          <p class="detail">Customer Service Representative · Iowa City, IA · Oct 2023 – Sep 2024</p>
-          <ul>
-            <li>Answered 100+ billing questions a day and dug into account data to sort out discrepancies.</li>
-          </ul>
+          <article class="entry">
+            <div class="entry-head">
+              <h3>Customer Service Representative</h3>
+              <span class="date">Oct 2023 – Sep 2024</span>
+            </div>
+            <p class="org">University of Iowa – Billing Office · Iowa City, IA</p>
+            <ul>
+              <li>Answered 100+ billing questions a day and dug into account data to sort out discrepancies.</li>
+            </ul>
+          </article>
         </div>
       </section>
 
-      <section>
+      <section class="row">
         <h2>Education</h2>
-        <h3>University of Iowa</h3>
-        <p class="detail">B.S. in Statistics · May 2026</p>
-        <p>Coursework in statistical learning, predictive modeling, data visualization and SQL. Recipient of the Ina Loewenberg Scholarship.</p>
+        <div>
+          <article class="entry">
+            <div class="entry-head">
+              <h3>B.S. in Statistics</h3>
+              <span class="date">May 2026</span>
+            </div>
+            <p class="org">University of Iowa</p>
+            <p class="muted">Statistical Learning, Predictive Modeling, Data Visualization, SQL · Ina Loewenberg Scholarship</p>
+          </article>
+        </div>
       </section>
 
-      <section>
+      <section class="row">
         <h2>Skills</h2>
-        <p><strong>Tools:</strong> SQL, Python, Excel, Power BI, GitHub</p>
-        <p><strong>Analysis:</strong> data validation and cleaning, anomaly detection, risk scoring, statistical modeling</p>
-        <p><strong>Currently learning:</strong> Tableau, pandas, more advanced SQL</p>
+        <div class="skills">
+          <div><h3>Tools</h3><p>SQL, Python, Excel, Power BI, Microsoft Office</p></div>
+          <div><h3>Analysis</h3><p>Data validation and cleaning, anomaly detection, risk scoring, statistical modeling</p></div>
+          <div><h3>Communication</h3><p>Presenting to leadership, documentation, working with non-technical teams</p></div>
+          <div><h3>Learning now</h3><p>Tableau, pandas, advanced SQL</p></div>
+        </div>
       </section>
 
-      <section>
+      <section class="row">
         <h2>Projects</h2>
-        <p>I'm putting together write-ups for a couple of past projects and working on some new ones. <a href="projects.html">See what I'm working on →</a></p>
+        <div>
+          <p>Data-quality checks on banking transactions, support-ticket classification with machine learning, and new projects on the way.</p>
+          <p><a class="more" href="projects.html">See all projects →</a></p>
+        </div>
       </section>
 
-      <section id="contact">
+      <section class="row" id="contact">
         <h2>Contact</h2>
-        <p>I'm looking for entry-level data analyst roles. The best way to reach me is by <a class="email-link" href="#contact">email</a> or on <a href="https://www.linkedin.com/in/evan-pearlman" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+        <div>
+          <p>I'm looking for entry-level data analyst and BI analyst roles, and I'd be glad to talk.</p>
+          <p class="contact-lines">
+            <span class="k">Email</span> <a href="mailto:evan.mikayla@gmail.com">evan.mikayla@gmail.com</a><br>
+            <span class="k">LinkedIn</span> <a href="https://www.linkedin.com/in/evan-pearlman" target="_blank" rel="noopener noreferrer">linkedin.com/in/evan-pearlman</a>
+          </p>
+        </div>
       </section>
     </main>
 
-    <footer>
-      <p>© <span class="year">2026</span> Evan Pearlman</p>
-    </footer>
+    <footer>© <span class="year">2026</span> Evan Pearlman</footer>
   </div>
-
   <script src="main.js"></script>
 </body>
 </html>

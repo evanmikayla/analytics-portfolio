@@ -9,12 +9,13 @@
   <meta name="description" content="Data analytics projects by Evan Pearlman.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="page">
     <header class="top">
+      <a class="mark" href="index.html">Evan Pearlman</a>
       <nav aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="projects.html" aria-current="page">Projects</a>
@@ -23,50 +24,58 @@
     </header>
 
     <main>
-      <section class="intro">
+      <section class="hero">
+        <p class="eyebrow">Portfolio</p>
         <h1>Projects</h1>
-        <p>A few things I've worked on, plus what's next. I'll add links to the code and write-ups as I finish them.</p>
+        <p class="lead">Each project covers the question, the data, my approach and what I found. I'll add links to write-ups as they're ready.</p>
       </section>
 
-      <!-- To add a link when a write-up is ready, replace the <p class="detail"> status text, e.g.
-           <p class="detail">Python, SQL · <a href="https://github.com/evanmikayla/REPO">code &amp; write-up</a></p> -->
+      <!--
+        When a write-up is ready, replace <p class="soon">…</p> with a link, e.g.
+        <p class="soon"><a href="URL">Read the write-up →</a></p>
+        Status: <span class="status done">Completed</span> or <span class="status">Planned</span>
+      -->
+      <div class="cards">
+        <article class="card">
+          <div class="card-top"><span class="tools">R · ggplot2</span><span class="status done">Completed</span></div>
+          <h3>What Wins Chess Games?</h3>
+          <p>Analyzed 20,000+ Lichess games to see how rating gaps, openings and the first move relate to who wins. Less common choices like 1. c4 often outperformed the most popular ones.</p>
+          <p class="soon"><a href="chess.html">Read the write-up →</a></p>
+        </article>
 
-      <section>
-        <div class="job">
+        <article class="card">
+          <div class="card-top"><span class="tools">Python · SQL</span><span class="status done">Completed</span></div>
           <h3>Banking Data Quality &amp; Risk Controls</h3>
-          <p class="detail">Python, SQL · write-up coming soon</p>
-          <p>Went through 10,000 public banking transactions looking for duplicates, failed transactions and suspicious values, then built a simple risk score to decide which issues should be reviewed first.</p>
-        </div>
+          <p>Checked 10,000 public banking transactions for duplicates, failed transactions and suspicious values, then built a risk score to decide which issues should be reviewed first.</p>
+          <p class="soon">Write-up coming soon</p>
+        </article>
 
-        <div class="job">
+        <article class="card">
+          <div class="card-top"><span class="tools">Python · SQL · Power BI</span><span class="status done">Completed</span></div>
           <h3>Support Ticket Classification</h3>
-          <p class="detail">Python, SQL, Power BI · write-up coming soon</p>
-          <p>Used TF-IDF and logistic regression to sort support-ticket records into categories automatically, combined with rule-based risk scoring and SQL summaries. I also wrote up how a person should stay in the loop when AI is used to summarize the results.</p>
-        </div>
-      </section>
+          <p>Used TF-IDF and logistic regression to sort support-ticket records into categories automatically, combined with rule-based risk scoring and SQL summaries. I also documented how a person should stay in the loop when AI is used to summarize the results.</p>
+          <p class="soon">Write-up coming soon</p>
+        </article>
 
-      <section>
-        <h2>Up next</h2>
-        <!-- PLACEHOLDERS: swap these for your real projects as you start them -->
-        <div class="job">
-          <h3>Sales dashboard in Power BI</h3>
-          <p class="detail">Planned</p>
-          <p>An interactive dashboard built on a public sales dataset.</p>
-        </div>
+        <!-- PLACEHOLDERS: swap for real projects as you start them -->
+        <article class="card">
+          <div class="card-top"><span class="tools">Power BI · SQL</span><span class="status">Planned</span></div>
+          <h3>Sales Performance Dashboard</h3>
+          <p>An interactive Power BI dashboard on a public sales dataset, covering KPIs, trends over time and regional breakdowns.</p>
+          <p class="soon">Coming soon</p>
+        </article>
 
-        <div class="job">
-          <h3>Customer churn analysis</h3>
-          <p class="detail">Planned</p>
-          <p>Exploring which customers are likely to leave and why, using Python.</p>
-        </div>
-      </section>
+        <article class="card">
+          <div class="card-top"><span class="tools">Python</span><span class="status">Planned</span></div>
+          <h3>Customer Churn Analysis</h3>
+          <p>Exploring which customers are likely to leave and why, with a simple predictive model and recommendations.</p>
+          <p class="soon">Coming soon</p>
+        </article>
+      </div>
     </main>
 
-    <footer>
-      <p>© <span class="year">2026</span> Evan Pearlman · <a href="index.html">Home</a></p>
-    </footer>
+    <footer>© <span class="year">2026</span> Evan Pearlman · <a href="index.html">Home</a></footer>
   </div>
-
   <script src="main.js"></script>
 </body>
 </html>

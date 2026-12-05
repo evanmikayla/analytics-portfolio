@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>What Wins Chess Games? | Evan Pearlman</title>
+  <meta name="description" content="An R analysis of 20,000+ Lichess games: how rating gaps, openings and the first move relate to who wins.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="mark" href="index.html">Evan Pearlman</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Project · R · ggplot2</p>
+        <h1>What Wins Chess Games?</h1>
+        <p class="lead">I looked at more than 20,000 online chess games from Lichess.org to see how much the rating gap between players, the opening they choose, and even the very first move relate to who wins.</p>
+        <p class="muted"><a href="projects.html">← All projects</a></p>
+      </section>
+
+      <div class="highlights">
+        <div><span class="figure">20,000+</span><span class="caption">rated Lichess games analyzed</span></div>
+        <div><span class="figure">63%</span><span class="caption">of games open with 1. e4, yet it isn't White's best first move</span></div>
+        <div><span class="figure">4th → 1st</span><span class="caption">c4's rank in popularity vs. White win rate</span></div>
+      </div>
+
+      <section class="row">
+        <h2>Overview</h2>
+        <div>
+          <p><strong>Questions.</strong> How does the rating gap between two players change who wins and how? Which openings are popular at different skill levels? Do some openings favor White or Black? Does White's first move, and Black's reply, relate to the result?</p>
+          <p><strong>Data.</strong> The <a href="https://www.kaggle.com/datasets/datasnaek/chess/data" rel="noopener">Lichess games dataset</a> on Kaggle. Each row is one game, with both players' ratings, the full move list, the winner, how the game ended (checkmate, resignation, timeout or draw) and the opening name.</p>
+          <p><strong>Tools.</strong> R with dplyr, tidyr, stringr, forcats and janitor for cleaning, and ggplot2 and tidytext for the charts. The report was written in R Markdown.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Approach</h2>
+        <div>
+          <ul class="plain-list">
+            <li>Computed a <strong>signed rating difference</strong> (White minus Black) instead of an absolute gap, so the charts show both how big the gap is and which side holds it.</li>
+            <li>Grouped games into <strong>400-point brackets</strong> by the average of the two players' ratings, so each game is placed by its overall skill level.</li>
+            <li>Lichess lists more than 1,300 named openings and variations, so I <strong>collapsed them to their family name</strong> (for example, every "Sicilian Defense: …" line became Sicilian Defense) with a regular expression.</li>
+            <li>Took the <strong>first and second moves</strong> from the move list, and kept only moves or replies seen in <strong>at least 100 games</strong> so small samples wouldn't distort win rates.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>1. Rating gap</h2>
+        <div>
+          <p>Most players fall in the intermediate range, and the distribution is right-skewed, with a long tail of stronger players.</p>
+          <figure class="chart">
+            <img src="images/chess/rating-distribution.png" alt="Density plot of player ratings, peaking around 1,500 with a long tail toward 2,500, shaded into beginner, intermediate and advanced bands." width="1344" height="960" loading="lazy">
+          </figure>
+          <p>As the rating gap grows, the higher-rated player wins more and more often. Draws cluster where ratings are close, and timeouts become <em>more</em> common as the gap widens. Rating predicts more than who wins. It also predicts how the game ends.</p>
+          <figure class="chart">
+            <img src="images/chess/outcomes-vs-rating-diff.png" alt="Four smoothed curves of outcome probability against rating difference: white wins rise and black wins fall as White's advantage grows, draws peak near zero, timeouts rise at both extremes." width="1344" height="960" loading="lazy">
+            <figcaption>The confidence band widens at the extremes, because large mismatches are rare: most players are paired with opponents near their own rating.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>2. Openings by skill</h2>
+        <div>
+          <p>The Sicilian Defense is the most popular opening in every bracket above 1200, but it doesn't make the top five below 1200, where simpler openings like the King's Pawn Game lead. The Sicilian is known as one of the most complex openings, so this looks like opening choice following skill level rather than plain preference.</p>
+          <figure class="chart">
+            <img src="images/chess/openings-by-bracket.png" alt="Faceted bar charts of the five most-played openings in each rating bracket; the Sicilian Defense leads every bracket from 1200 upward." width="1344" height="960" loading="lazy">
+            <figcaption>Brackets below 800 had no games. The 2400+ bracket is small (the top rating in the data is 2723).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>3. Outcomes by opening</h2>
+        <div>
+          <p>Across all games, the Sicilian Defense is played about twice as often as the next opening.</p>
+          <figure class="chart">
+            <img src="images/chess/top5-openings.png" alt="Lollipop chart of the five most popular openings: Sicilian Defense about 2,600 games, then French Defense, Queen's Pawn Game, Italian Game and King's Pawn Game at roughly 900 to 1,300 each." width="1344" height="960" loading="lazy">
+          </figure>
+          <p>It's also the opening where Black does best. In Sicilian games Black actually won slightly more often than White. The French Defense and the Italian Game lean toward White, and the Queen's Pawn and King's Pawn games come out close to even. Draws are rare in every opening.</p>
+          <figure class="chart">
+            <img src="images/chess/outcomes-by-opening.png" alt="Grouped bar chart of white wins, draws and black wins for the top five openings; in the Sicilian, black wins slightly exceed white wins." width="1344" height="960" loading="lazy">
+          </figure>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>4. The first move</h2>
+        <div>
+          <p>1. e4 dominates. It's played almost three times as often as 1. d4, even though both take the center.</p>
+          <table class="data">
+            <caption>Most common first moves by White</caption>
+            <thead><tr><th scope="col">Move</th><th scope="col" class="num">Games</th></tr></thead>
+            <tbody>
+              <tr><td>e4</td><td class="num">12,598</td></tr>
+              <tr><td>d4</td><td class="num">4,522</td></tr>
+              <tr><td>Nf3</td><td class="num">725</td></tr>
+              <tr><td>c4</td><td class="num">716</td></tr>
+              <tr><td>e3</td><td class="num">416</td></tr>
+              <tr><td>g3</td><td class="num">186</td></tr>
+              <tr><td>b3</td><td class="num">173</td></tr>
+              <tr><td>f4</td><td class="num">166</td></tr>
+              <tr><td>d3</td><td class="num">131</td></tr>
+            </tbody>
+          </table>
+          <p>Popularity isn't the same as results, though. White wins most often after <strong>c4</strong> and <strong>Nf3</strong>, both much less common than e4. e3 ranks in the middle for popularity but last for win rate.</p>
+          <figure class="chart">
+            <img src="images/chess/white-winrate-first-move.png" alt="Bar chart of White's win proportion by first move; c4 and Nf3 are highest and e3 is lowest." width="1344" height="960" loading="lazy">
+          </figure>
+          <figure class="chart">
+            <img src="images/chess/popularity-vs-winrate.png" alt="Slope chart linking each first move's popularity rank to its win-rate rank; c4 climbs from 4th to 1st and e3 falls to last." width="1344" height="960" loading="lazy">
+            <figcaption>c4 climbs from 4th in popularity to 1st in White's win rate.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>5. Black's reply</h2>
+        <div>
+          <p>Black's first move is a reaction to White's, so I looked at replies to c4, Nf3 and e4 together. The most common answers are e5 against e4 and c4, and d5 against Nf3.</p>
+          <figure class="chart">
+            <img src="images/chess/black-responses.png" alt="Faceted bar charts of Black's three most common replies to c4, e4 and Nf3." width="1344" height="960" loading="lazy">
+          </figure>
+          <p>Again, the most common reply isn't the most effective one. Against e4, <strong>c5</strong> (the Sicilian) gives Black the best win rate, while the popular e5 sits in the lower half. Against c4 and Nf3, <strong>Nf6</strong> beats the more common reply.</p>
+          <figure class="chart">
+            <img src="images/chess/black-response-winrate.png" alt="Faceted bar charts of Black's win proportion by reply: c5 leads against e4, and Nf6 leads against both c4 and Nf3." width="1344" height="960" loading="lazy">
+            <figcaption>Only replies seen in at least 100 games are shown.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Takeaways</h2>
+        <div>
+          <ul class="plain-list">
+            <li><strong>Rating is the strongest signal.</strong> It predicts the winner and also how the game ends: close matchups produce draws, and mismatches produce timeouts.</li>
+            <li><strong>Openings follow skill.</strong> Players move to the complex Sicilian as they improve, and it's the one top opening where Black holds its own.</li>
+            <li><strong>Less common can be better.</strong> c4 and Nf3 for White, and c5 or Nf6 for Black, outperform the most popular choices. One possible reason is that opponents are less prepared for them.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Limitations</h2>
+        <div>
+          <p>This is observational data, so it shows associations, not cause and effect. The first-move comparisons don't control for rating: if stronger players happen to prefer c4, part of its win rate could come from skill rather than the move itself. A natural next step would be a logistic regression of the result on first move and rating difference together. Sample sizes for less common moves are also small even with the 100-game cutoff.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>© <span class="year">2026</span> Evan Pearlman · <a href="projects.html">Projects</a> · <a href="index.html">Home</a></footer>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
