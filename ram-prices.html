@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>RAM Price Dashboard | Evan Pearlman</title>
+  <meta name="description" content="A Power BI dashboard tracing 416 advertised RAM prices from 1957 to 2024, built with Power Query and DAX.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="mark" href="index.html">Evan Pearlman</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Project · Power BI · Power Query · DAX</p>
+        <h1>The Falling Cost of Computer Memory</h1>
+        <p class="lead">An interactive Power BI dashboard tracing 416 advertised RAM prices from 1957 to 2024, from transistor circuits sold a byte at a time to 64 GB DDR4 kits, to measure how quickly the cost of memory fell and what drove it.</p>
+        <p class="muted">December 2026 · <a href="projects.html">← All projects</a></p>
+      </section>
+
+      <aside class="callout" aria-label="Note about the time period">
+        <p><strong>Before the price surge.</strong> This dataset ends in July 2024, before the dramatic rise in memory prices that followed. Through 2025, DRAM prices climbed sharply as demand from AI data centers absorbed manufacturing capacity, reversing part of the long-run decline shown here. The trends below describe the market up to mid-2024 and should not be read as a forecast.</p>
+      </aside>
+
+      <div class="highlights">
+        <div><span class="figure">262 billion×</span><span class="caption">cheaper per GB, 1957 to 2024</span></div>
+        <div><span class="figure">−32.5%</span><span class="caption">average change in price per GB each year</span></div>
+        <div><span class="figure">1.8 years</span><span class="caption">for the price of a gigabyte to halve, on average</span></div>
+      </div>
+
+      <section class="row">
+        <h2>Overview</h2>
+        <div>
+          <p><strong>Question.</strong> How fast did the price of computer memory fall over six decades, and how did each new generation of memory technology change it?</p>
+          <p><strong>Data.</strong> 416 advertised memory prices from 1957 to July 2024, compiled from Phister's <em>Data Processing Technology and Economics</em>, BYTE, PC Magazine and online retailers. Each row is one product at one point in time, with its capacity, price and, where recorded, its speed.</p>
+          <p><strong>Tools.</strong> Power BI Desktop, with Power Query (M) for cleaning, DAX for measures, and a custom report theme. The project is stored in Power BI's text-based project format (PBIP), so the model, queries and report layout are all version-controllable.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Data cleaning</h2>
+        <div>
+          <p>The raw file needed substantial work in Power Query before it could be analyzed:</p>
+          <ul class="plain-list">
+            <li><strong>Inconsistent dates.</strong> The month field mixed formats such as "Jan", "Sep23", "Sept30" and "Jul99", and was blank for early rows. I extracted the month where one was given, built a proper date column, and flagged year-only rows.</li>
+            <li><strong>Comparable prices.</strong> Capacities ranged from a single byte to 64 GB, so I converted every row to megabytes and gigabytes and calculated <strong>cost per GB</strong>, putting a 1957 circuit and a 2024 DDR4 kit on the same scale.</li>
+            <li><strong>Mixed speed units.</strong> Older rows record access time in nanoseconds; newer ones record CAS timings like "5-5-5-18". I split these into a numeric column and a text column.</li>
+            <li><strong>A column that changed meaning.</strong> A chip-price column switches to brand names and comments ("Kingston", "only advert for RAM") in 68 later rows. I separated the numbers from the notes.</li>
+            <li><strong>Technology groups.</strong> I classified free-text product descriptions into eight technologies (early computer memory, expansion boards, SIMM, SDRAM DIMM, DDR, DDR2, DDR3 and DDR4), each with a fixed color across the dashboard.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Measures</h2>
+        <div>
+          <p>Every headline figure is a DAX measure that responds to the dashboard's year and technology filters. Medians are used instead of averages so a single unusual listing can't distort a year. The annual rate of change is a compound growth rate between the first and last selected years:</p>
+          <figure class="chart">
+<pre class="code"><code>Annual Price Change =
+VAR n = [Last Year] - [First Year]
+RETURN
+    IF ( n &gt; 0,
+         POWER ( DIVIDE ( [Cost per GB Last Year],
+                          [Cost per GB First Year] ), 1 / n ) - 1 )
+
+Years to Halve Price =
+VAR r = [Annual Price Change]
+RETURN IF ( r &lt; 0, DIVIDE ( LN ( 2 ), -LN ( 1 + r ) ) )</code></pre>
+            <figcaption>Narrowing the year slicer to, say, 2010–2024 recalculates every card for that period.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>The dashboard</h2>
+        <div>
+          <p><strong>Overview.</strong> Headline cards and the full price history. Because prices fell by roughly eleven orders of magnitude, price charts use a logarithmic scale, where each gridline is ten times the one below.</p>
+          <figure class="chart">
+            <img src="images/ram-prices/overview.png" alt="Power BI overview page with five KPI cards ($420.91bn per GB in 1957, $1.61 in 2024, 262bn times cheaper, −32.5% per year, 1.8 years to halve), a log-scale line of median cost per GB falling steadily from 1957 to 2024, and a bar chart of price records by technology." width="1310" height="758" loading="lazy">
+          </figure>
+          <p><strong>Technology eras.</strong> Each generation of memory picks up the downward trend where the last left off, and the summary table shows each technology's lifespan and typical price.</p>
+          <figure class="chart">
+            <img src="images/ram-prices/technology-eras.png" alt="Power BI page with a log-scale line of cost per GB colored by eight memory technologies, a stacked column chart of records by decade and technology, and a technology summary table." width="1310" height="758" loading="lazy">
+          </figure>
+          <p><strong>Capacity and speed.</strong> Module sizes grew by about eleven orders of magnitude while access times fell, and the scatter plot shows larger modules consistently costing less per gigabyte.</p>
+          <figure class="chart">
+            <img src="images/ram-prices/capacity-speed.png" alt="Power BI page with a log-scale line of median module size rising over time, a line of access time falling from about 10,000 nanoseconds, a log-log scatter of module size against cost per GB colored by technology, and a bar chart of price sources." width="1310" height="758" loading="lazy">
+          </figure>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Findings</h2>
+        <div>
+          <ul class="plain-list">
+            <li><strong>A remarkably steady decline.</strong> From about $421 billion per GB in 1957 (equivalent; early memory was sold a few bytes at a time) to $1.61 in 2024, prices fell about 32.5% a year, halving roughly every 1.8 years.</li>
+            <li><strong>New technologies extended the trend.</strong> Each generation, from SIMMs in the 1990s to DDR4 in the 2020s, launched near the previous one's price per GB and then pushed it lower.</li>
+            <li><strong>Bigger modules drove value.</strong> Typical module size rose from 1 byte to 32 GB, and cost per GB fell consistently as capacity increased.</li>
+            <li><strong>The decline slowed recently.</strong> After 2010 the curve flattens, with DDR3 and DDR4 trading in a narrow range of a few dollars per GB.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Limitations and next steps</h2>
+        <div>
+          <p>The data has gaps (no records for 1958, 1961–64, 1966–69 and 1971–72), and 1957–1974 rests on only seven records, so early figures are indicative rather than precise. The prices are retail advertisements, not market averages, and are not adjusted for inflation.</p>
+          <p><strong>Next step:</strong> extend the dashboard with 2025–2026 and later prices once complete data becomes available, to measure the size of the recent price surge and whether memory returns to its long-term downward trend.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>© <span class="year">2026</span> Evan Pearlman · <a href="projects.html">Projects</a> · <a href="index.html">Home</a></footer>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
