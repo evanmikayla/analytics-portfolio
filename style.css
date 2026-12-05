@@ -92,6 +92,7 @@ h3 { font-size: 1.02rem; font-weight: 600; margin: 0; color: var(--text); }
 .status { font-size: .72rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
 .status.done { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .soon { margin-top: auto !important; padding-top: 8px; font-size: .85rem !important; color: var(--muted) !important; font-style: italic; }
+.card-date { margin: -4px 0 0 !important; font-size: .82rem !important; color: var(--muted) !important; font-variant-numeric: tabular-nums; }
 
 /* Project write-ups */
 .chart { margin: 18px 0 24px; }
