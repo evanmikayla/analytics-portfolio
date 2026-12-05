@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>World Happiness Analysis | Evan Pearlman</title>
+  <meta name="description" content="A PostgreSQL analysis of the World Happiness Report (2015–2019): regional drivers of well-being, the largest declines, and how stable the top 10 rankings are.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="mark" href="index.html">Evan Pearlman</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Project · SQL · PostgreSQL · Python</p>
+        <h1>What Drives World Happiness?</h1>
+        <p class="lead">Using five years of the World Happiness Report loaded into PostgreSQL, I wrote SQL queries to compare what supports well-being in each region, find the countries with the steepest declines, and test how stable the world's happiest countries are from year to year.</p>
+        <p class="muted"><a href="projects.html">← All projects</a></p>
+      </section>
+
+      <div class="highlights">
+        <div><span class="figure">7 of 10</span><span class="caption">regions where GDP is the largest contributor to happiness</span></div>
+        <div><span class="figure">−0.75</span><span class="caption">largest drop in happiness score, 2017–2019 (Malaysia)</span></div>
+        <div><span class="figure">9 of 10</span><span class="caption">countries stayed in the top 10 every year, 2017–2019</span></div>
+      </div>
+
+      <section class="row">
+        <h2>Overview</h2>
+        <div>
+          <p><strong>Questions.</strong> Which factor contributes most to happiness in each region? Which countries saw the largest change in happiness from 2017 to 2019? How consistent are the top 10 countries over time?</p>
+          <p><strong>Data.</strong> The <a href="https://www.kaggle.com/datasets/unsdsn/world-happiness" rel="noopener">World Happiness Report</a> on Kaggle, with one file per year from 2015 to 2019. Scores come from the Gallup World Poll's Cantril Ladder question, where people rate their lives from 0 (worst possible) to 10 (best possible). Six factors (GDP, family, health, freedom, generosity and trust in government) measure how much each country outperforms "Dystopia," a hypothetical country with the lowest observed value on every factor.</p>
+          <p><strong>Tools.</strong> PostgreSQL for all analysis, Python (pandas and SQLAlchemy) to load the CSV files, and R (ggplot2) for the charts. Final project for DATA 4610 at the University of Iowa.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Approach</h2>
+        <div>
+          <ul class="plain-list">
+            <li><strong>Loaded each year's CSV</strong> into its own PostgreSQL table with pandas, tagging every row with its year.</li>
+            <li><strong>Reconciled schema changes</strong> between years: column names changed from "Country" and "Happiness.Score" (2017) to "Country or region" and "Score" (2018–2019), so each query aliases them to common names before combining.</li>
+            <li><strong>Combined years with <code>UNION ALL</code></strong> inside common table expressions (CTEs), and cast text columns to numeric before aggregating.</li>
+            <li><strong>Ranked countries within each year</strong> using the <code>ROW_NUMBER()</code> window function, then pivoted ranks into one row per country with conditional aggregation.</li>
+          </ul>
+          <figure class="chart">
+<pre class="code"><code>WITH full_rank AS (
+  SELECT year, country, score,
+         ROW_NUMBER() OVER (
+           PARTITION BY year
+           ORDER BY score DESC, country DESC
+         ) AS rank
+  FROM all_years
+)
+SELECT country,
+       MAX(CASE WHEN year = 2017 THEN rank END) AS rank_2017,
+       MAX(CASE WHEN year = 2018 THEN rank END) AS rank_2018,
+       MAX(CASE WHEN year = 2019 THEN rank END) AS rank_2019
+FROM full_rank
+GROUP BY country
+HAVING MIN(rank) &lt;= 10;</code></pre>
+            <figcaption>Simplified version of the ranking query: rank every country within each year, then pivot so each country's three ranks sit in one row.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>1. Drivers by region</h2>
+        <div>
+          <p>The report only grouped countries by region in 2015 and 2016, so this question uses those two years, averaging each factor's contribution by region.</p>
+          <figure class="chart">
+            <img src="images/happiness/region-factor-heatmap.png" alt="Heatmap of average factor contributions for ten regions across six factors; GDP and family are the darkest columns, and trust is the lightest." width="1480" height="1020" loading="lazy">
+          </figure>
+          <p><strong>GDP was the largest contributor in 7 of the 10 regions,</strong> with family support close behind everywhere. In Latin America, Southeastern Asia and Sub-Saharan Africa, family support outweighed GDP. The gap is widest in Sub-Saharan Africa (0.70 vs. 0.43), where social support carries well-being despite low economic and health scores.</p>
+          <p>Trust in government contributed the least in every region, though Australia and New Zealand (0.38) stand well above the rest.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>2. Largest declines</h2>
+        <div>
+          <p>Joining the 2017 and 2019 tables on country, I calculated each country's change in score. The ten largest declines ranged from −0.48 to −0.75.</p>
+          <figure class="chart">
+            <img src="images/happiness/largest-declines.png" alt="Dumbbell chart of the ten largest happiness score declines from 2017 (blue) to 2019 (orange), led by Malaysia at −0.75 and South Sudan at −0.74." width="1480" height="1020" loading="lazy">
+            <figcaption>Blue marks the 2017 score and orange the 2019 score.</figcaption>
+          </figure>
+          <p>The two steepest declines came from opposite ends of the distribution. Malaysia started at a relatively high 6.08, while South Sudan was already among the lowest-scoring countries at 3.59. Large drops in well-being are not limited to countries already in crisis.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>3. Top 10 stability</h2>
+        <div>
+          <p>Only 11 countries appeared in the top 10 at any point from 2017 to 2019, and nine of them held a top-10 spot in all three years.</p>
+          <figure class="chart">
+            <img src="images/happiness/top10-rank-changes.png" alt="Slope chart of rankings from 2017 to 2019 for the eleven countries that reached the top 10; Finland rises from 5th to 1st, and Austria rises from 13th to 10th while Australia slips from 10th to 11th." width="1480" height="930" loading="lazy">
+          </figure>
+          <p>The only change in membership was at the bottom of the list: <strong>Austria climbed from 13th to 10th</strong>, displacing <strong>Australia, which slipped from 10th to 11th</strong>. The largest move within the group was Finland, rising from 5th to 1st, while Norway fell from 1st to 3rd. The top of the rankings is dominated by the same Nordic and Western European countries year after year.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Takeaways</h2>
+        <div>
+          <ul class="plain-list">
+            <li><strong>Economy and social support matter most</strong> everywhere, but their balance differs by region. Family support outweighs GDP in several lower-income regions.</li>
+            <li><strong>Sharp declines can happen at any level,</strong> from relatively happy countries like Malaysia and Argentina to the lowest-ranked.</li>
+            <li><strong>The happiest countries are remarkably stable,</strong> suggesting that long-term institutional and social conditions drive the top rankings.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Limitations</h2>
+        <div>
+          <p>The year-over-year comparison joins tables on country name, so countries whose names changed between reports are silently dropped. Standardizing names with a lookup table would fix this. The change analysis also focused on declines; extending it to the largest increases would complete the picture. Finally, the factor values are the report's own estimates of each factor's contribution, so they describe association rather than cause.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>© <span class="year">2026</span> Evan Pearlman · <a href="projects.html">Projects</a> · <a href="index.html">Home</a></footer>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
