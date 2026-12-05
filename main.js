@@ -1,9 +1,5 @@
-// Fill in the year, set up email links, and show the resume link if resume.pdf exists.
+// Current year in the footer, and show the resume link once resume.pdf has been added.
 document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().getFullYear()));
-
-// The address is put together here so it isn't sitting in the HTML for spam bots.
-const email = ["evan.mikayla", "gmail.com"].join("@");
-document.querySelectorAll(".email-link").forEach((a) => (a.href = "mailto:" + email));
 
 const resumeLink = document.getElementById("resume-link");
 if (resumeLink && location.protocol.startsWith("http")) {
