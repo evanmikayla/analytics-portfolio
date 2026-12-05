@@ -93,6 +93,21 @@ h3 { font-size: 1.02rem; font-weight: 600; margin: 0; color: var(--text); }
 .status.done { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .soon { margin-top: auto !important; padding-top: 8px; font-size: .85rem !important; color: var(--muted) !important; font-style: italic; }
 
+/* Project write-ups */
+.chart { margin: 18px 0 24px; }
+.chart img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.chart figcaption { margin-top: 8px; font-size: .85rem; color: var(--muted); line-height: 1.5; }
+.plain-list { margin: 0; padding-left: 18px; color: var(--text-2); }
+.plain-list li { margin-bottom: 10px; }
+.plain-list li:last-child { margin-bottom: 0; }
+.plain-list li::marker { color: var(--accent); }
+.data { border-collapse: collapse; margin: 6px 0 20px; font-size: .92rem; min-width: 220px; font-variant-numeric: tabular-nums; }
+.data caption { text-align: left; font-size: .85rem; color: var(--muted); padding-bottom: 6px; }
+.data th, .data td { text-align: left; padding: 5px 18px 5px 0; border-bottom: 1px solid var(--line); color: var(--text-2); }
+.data th { font-weight: 600; color: var(--text); }
+.data .num { text-align: right; padding-right: 0; }
+.row strong { color: var(--text); font-weight: 600; }
+
 footer { padding-top: 28px; color: var(--muted); font-size: .85rem; }
 
 @media (prefers-reduced-motion: no-preference) {
